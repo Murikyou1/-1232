@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ブラウザ仮想パソコン</title>
+  <style>
+    body { background: #1e1e1e; color: white; font-family: sans-serif; text-align: center; margin: 0; padding: 20px; }
+    #screen_container { display: inline-block; border: 2px solid #555; background: black; margin-top: 10px; }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+  <h2>ブラウザ仮想パソコン (Linux)</h2>
+  <p>画面をクリックするとキーボード操作ができます</p>
+  <div id="screen_container">
+    <div style="white-space: pre; font: 14px monospace; line-height: 14px"></div>
+    <canvas style="display: none"></canvas>
+  </div>
+
+  <script>
+    const base = "https://copy." + "sh/v86/";
+    const s = document.createElement("script");
+    s.src = base + "build/libv86.js";
+    s.onload = function() {
+      new V86({
+        wasm_path: base + "build/v86.wasm",
+        memory_size: 128 * 1024 * 1024,
+        vga_memory_size: 8 * 1024 * 1024,
+        screen_container: document.getElementById("screen_container"),
+        bios: { url: base + "bios/seabios.bin" },
+        vga_bios: { url: base + "bios/vgabios.bin" },
+        cdrom: { url: base + "images/linux4.iso" },
+        autostart: true,
+      });
+    };
+    document.head.appendChild(s);
+  </script>
+</body>
+</html>
